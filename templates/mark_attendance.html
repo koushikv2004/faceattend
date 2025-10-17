@@ -1,0 +1,213 @@
+<!--<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mark Attendance - Face Attendance System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-content">
+                <div class="nav-title">Mark Attendance</div>
+                <a href="{{ url_for('dashboard') }}" class="nav-link">Back to Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="card">
+        <div class="card-inner">
+            <div class="card-header">
+                <h2 class="card-title">Face Recognition Attendance</h2>
+                <p class="card-text">Please ensure good lighting and position your face clearly in the camera.</p>
+            </div>
+
+            <div class="space-y-6">
+                
+                <div class="video-container">
+                    <video id="video" class="video-feed" autoplay></video>
+                    <canvas id="canvas" class="canvas-feed"></canvas>
+                </div>
+
+               
+                <div class="button-group">
+                    <button id="captureBtn" class="button button-primary">
+                        Mark Attendance
+                    </button>
+                </div>
+                <div id="status" class="status-message"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let video = document.getElementById('video');
+        let canvas = document.getElementById('canvas');
+        let captureBtn = document.getElementById('captureBtn');
+        let statusDiv = document.getElementById('status');
+
+        // Function to request camera access
+        function requestCameraAccess() {
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(stream => {
+                    video.srcObject = stream;
+                })
+                .catch(err => {
+                    alert('Camera access denied: ' + err.message);
+                });
+        }
+
+        // Call the function to request camera access
+        if (video.srcObject) {
+            video.srcObject.getTracks().forEach(track => track.stop());
+        }
+        requestCameraAccess();
+
+        // Capture photo and verify face
+        captureBtn.addEventListener('click', () => {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            canvas.getContext('2d').drawImage(video, 0, 0);
+
+            // Convert canvas to blob and send to server
+            canvas.toBlob(blob => {
+                const formData = new FormData();
+                formData.append('image', blob, 'capture.jpg');
+
+                fetch('/verify-face', {
+                    method: 'POST',
+                    body: formData
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        showStatus(data.message, 'success');
+                        setTimeout(() => window.location.href = '/dashboard', 2000);
+                    } else {
+                        showStatus(data.message + '. Please try again.', 'error');
+                    }
+                })
+                .catch(error => {
+                    showStatus('Error verifying face: ' + error.message, 'error');
+                });
+            });
+        });
+
+        function showStatus(message, type) {
+            statusDiv.textContent = message;
+            statusDiv.className = type === 'success' 
+                ? 'block bg-green-100 text-green-700 p-4 rounded-md'
+                : 'block bg-red-100 text-red-700 p-4 rounded-md';
+        }
+    </script>
+</body>
+</html>-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mark Attendance - Face Attendance System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-content">
+        <div class="nav-title">Mark Attendance</div>
+        <a href="{{ url_for('dashboard') }}" class="nav-link">Back to Dashboard</a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="card">
+    <div class="card-inner">
+      <div class="card-header">
+        <h2 class="card-title">Face Recognition Attendance</h2>
+        <p class="card-text">Please ensure good lighting and position your face clearly in the camera.</p>
+      </div>
+
+      <div class="space-y-6">
+        <div class="video-container">
+          <video id="video" class="video-feed" autoplay></video>
+          <canvas id="canvas" class="canvas-feed"></canvas>
+        </div>
+
+        <div class="button-group">
+          <button id="captureBtn" class="button button-primary">Mark Attendance</button>
+        </div>
+        <div id="status" class="status-message"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const captureBtn = document.getElementById('captureBtn');
+    const statusDiv = document.getElementById('status');
+
+    function requestCameraAccess() {
+      if (video.srcObject) {
+        video.srcObject.getTracks().forEach(track => track.stop());
+      }
+
+      navigator.mediaDevices.getUserMedia({ video: true })
+        .then(stream => {
+          video.srcObject = stream;
+        })
+        .catch(err => {
+          updateStatus('Camera access denied: ' + err.message, false);
+        });
+    }
+
+    function updateStatus(message, isSuccess = true) {
+      statusDiv.textContent = message;
+      statusDiv.className = isSuccess 
+        ? 'block bg-green-100 text-green-700 p-4 rounded-md' 
+        : 'block bg-red-100 text-red-700 p-4 rounded-md';
+    }
+
+    function redirectToDashboard() {
+      setTimeout(() => {
+        requestIdleCallback(() => {
+          window.location.href = "{{ url_for('dashboard') }}";
+        });
+      }, 1500);
+    }
+
+    requestCameraAccess();
+
+    captureBtn.addEventListener('click', () => {
+      updateStatus('Processing face data...', true);
+
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      canvas.getContext('2d').drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      canvas.toBlob(async (blob) => {
+        const formData = new FormData();
+        formData.append('image', blob, 'capture.jpg');
+
+        try {
+          const response = await fetch('/verify-face', {
+            method: 'POST',
+            body: formData
+          });
+
+          const result = await response.json();
+          if (result.success) {
+            updateStatus(result.message, true);
+            redirectToDashboard();
+          } else {
+            updateStatus(result.message + '. Please try again.', false);
+          }
+        } catch (error) {
+          updateStatus('Error verifying face: ' + error.message, false);
+        }
+      }, 'image/jpeg', 0.85);
+    });
+  </script>
+</body>
+</html>

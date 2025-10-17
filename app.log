@@ -1,0 +1,136 @@
+Exception on /view-data [GET]
+Traceback (most recent call last):
+  File "C:\faceproject\venv\Lib\site-packages\flask\app.py", line 2070, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\faceproject\venv\Lib\site-packages\flask\app.py", line 1515, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\faceproject\venv\Lib\site-packages\flask\app.py", line 1513, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\faceproject\venv\Lib\site-packages\flask\app.py", line 1499, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**req.view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\faceproject\app.py", line 61, in decorated_function
+    return f(*args, **kwargs)
+  File "C:\faceproject\app.py", line 296, in view_data
+    return render_template('view_data.html', users=users, attendance_records=attendance_records)
+  File "C:\faceproject\venv\Lib\site-packages\flask\templating.py", line 147, in render_template
+    return _render(
+        ctx.app.jinja_env.get_or_select_template(template_name_or_list),
+        context,
+        ctx.app,
+    )
+  File "C:\faceproject\venv\Lib\site-packages\flask\templating.py", line 128, in _render
+    rv = template.render(context)
+  File "C:\faceproject\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\faceproject\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\faceproject\templates\view_data.html", line 41, in top-level template code
+    <button type="submit" class="delete-btn">Delete</button>
+    
+  File "C:\faceproject\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'user' is undefined
+Exception on /view-data [GET]
+Traceback (most recent call last):
+  File "C:\faceproject\venv\Lib\site-packages\flask\app.py", line 2070, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\faceproject\venv\Lib\site-packages\flask\app.py", line 1515, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\faceproject\venv\Lib\site-packages\flask\app.py", line 1513, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\faceproject\venv\Lib\site-packages\flask\app.py", line 1499, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**req.view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\faceproject\app.py", line 61, in decorated_function
+    return f(*args, **kwargs)
+  File "C:\faceproject\app.py", line 296, in view_data
+    return render_template('view_data.html', users=users, attendance_records=attendance_records)
+  File "C:\faceproject\venv\Lib\site-packages\flask\templating.py", line 147, in render_template
+    return _render(
+        ctx.app.jinja_env.get_or_select_template(template_name_or_list),
+        context,
+        ctx.app,
+    )
+  File "C:\faceproject\venv\Lib\site-packages\flask\templating.py", line 128, in _render
+    rv = template.render(context)
+  File "C:\faceproject\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\faceproject\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\faceproject\templates\view_data.html", line 41, in top-level template code
+    <button type="submit" class="delete-btn">Delete</button>
+    
+  File "C:\faceproject\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'user' is undefined
+Exception on /view-data [GET]
+Traceback (most recent call last):
+  File "C:\faceproject\venv\Lib\site-packages\flask\app.py", line 2070, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\faceproject\venv\Lib\site-packages\flask\app.py", line 1515, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\faceproject\venv\Lib\site-packages\flask\app.py", line 1513, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\faceproject\venv\Lib\site-packages\flask\app.py", line 1499, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**req.view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\faceproject\app.py", line 61, in decorated_function
+    return f(*args, **kwargs)
+  File "C:\faceproject\app.py", line 296, in view_data
+    return render_template('view_data.html', users=users, attendance_records=attendance_records)
+  File "C:\faceproject\venv\Lib\site-packages\flask\templating.py", line 147, in render_template
+    return _render(
+        ctx.app.jinja_env.get_or_select_template(template_name_or_list),
+        context,
+        ctx.app,
+    )
+  File "C:\faceproject\venv\Lib\site-packages\flask\templating.py", line 128, in _render
+    rv = template.render(context)
+  File "C:\faceproject\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\faceproject\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\faceproject\templates\view_data.html", line 41, in top-level template code
+    <button type="submit" class="delete-btn">Delete</button>
+    
+  File "C:\faceproject\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'user' is undefined
+Exception on /view-data [GET]
+Traceback (most recent call last):
+  File "C:\faceproject\venv\Lib\site-packages\flask\app.py", line 2070, in wsgi_app
+    response = self.full_dispatch_request()
+  File "C:\faceproject\venv\Lib\site-packages\flask\app.py", line 1515, in full_dispatch_request
+    rv = self.handle_user_exception(e)
+  File "C:\faceproject\venv\Lib\site-packages\flask\app.py", line 1513, in full_dispatch_request
+    rv = self.dispatch_request()
+  File "C:\faceproject\venv\Lib\site-packages\flask\app.py", line 1499, in dispatch_request
+    return self.ensure_sync(self.view_functions[rule.endpoint])(**req.view_args)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "C:\faceproject\app.py", line 61, in decorated_function
+    return f(*args, **kwargs)
+  File "C:\faceproject\app.py", line 296, in view_data
+    return render_template('view_data.html', users=users, attendance_records=attendance_records)
+  File "C:\faceproject\venv\Lib\site-packages\flask\templating.py", line 147, in render_template
+    return _render(
+        ctx.app.jinja_env.get_or_select_template(template_name_or_list),
+        context,
+        ctx.app,
+    )
+  File "C:\faceproject\venv\Lib\site-packages\flask\templating.py", line 128, in _render
+    rv = template.render(context)
+  File "C:\faceproject\venv\Lib\site-packages\jinja2\environment.py", line 1295, in render
+    self.environment.handle_exception()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\faceproject\venv\Lib\site-packages\jinja2\environment.py", line 942, in handle_exception
+    raise rewrite_traceback_stack(source=source)
+  File "C:\faceproject\templates\view_data.html", line 41, in top-level template code
+    <button type="submit" class="delete-btn">Delete</button>
+    
+  File "C:\faceproject\venv\Lib\site-packages\jinja2\environment.py", line 490, in getattr
+    return getattr(obj, attribute)
+jinja2.exceptions.UndefinedError: 'user' is undefined
